@@ -76,7 +76,7 @@ div.outros span.icone button{
 section#calculadora div#outros{
     grid-area: 1 / 1 / 2 / -1;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 8px;
 }
 section#calculadora div#outros button{
@@ -194,9 +194,12 @@ section#calculadora div#outros button#apagar:hover{
 section#calculadora div#outros button#apagar:active{
     transform: scale(0.95);
 }
+section#calculadora div.teclado button#zero{
+    grid-column: 1 / 3;
+    width: 100%;
+}
 
 /*                     Media Queries                         */
-
 
 
 @media screen and (max-width: 400px) {

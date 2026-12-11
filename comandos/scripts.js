@@ -1,43 +1,48 @@
 
-var visor = document.querySelector('#resultado');
-var botoesNumericos = document.querySelector('.numeros');
-var botoes = document.querySelectorAll('.numeros button');
-var apagar = document.querySelector('#apagar');
-var mais = document.querySelector('#mais');
-var menos = document.querySelector('#menos');
-var multi = document.querySelector('#multi');
-var divisao = document.querySelector('#divisao');
-var igual = document.querySelector('#igual');
-var deletar = document.querySelector('#deletar');
+const visor = document.querySelector('#resultado');
+const botoesNumericos = document.querySelector('.numeros');
+const botoes = document.querySelectorAll('.numeros button');
+const apagar = document.querySelector('#apagar');
+const mais = document.querySelector('#mais');
+const menos = document.querySelector('#menos');
+const multi = document.querySelector('#multi');
+const divisao = document.querySelector('#divisao');
+const igual = document.querySelector('#igual');
+const deletar = document.querySelector('#deletar');
 
 //-----------------------------------------------------------
 
-var primeiro = null;
-var segundo = null;
-var operacao = '';
+let primeiro = null;
+let segundo = null;
+let operacao = '';
+let novoNumero = false;
 
 mais.addEventListener('click', function() {
     primeiro = Number(visor.textContent);
     operacao = '+';
     visor.textContent = '0';
+    novoNumero = true;
 });
 
 menos.addEventListener('click', function() {
     primeiro = Number(visor.textContent);
     operacao = '-';
     visor.textContent = '0';
+    novoNumero = true;
 });
 
 multi.addEventListener('click', function() {
     primeiro = Number(visor.textContent);
     operacao = '*';
     visor.textContent = '0';
+    novoNumero = true;
 });
 
 divisao.addEventListener('click', function() {
     primeiro = Number(visor.textContent);
     operacao = '/';
     visor.textContent = '0';
+    novoNumero = true;
 });
 
 
@@ -87,7 +92,8 @@ visor.textContent = '0';
 
 botoes.forEach(function(botao) {
     botao.addEventListener('click', function() {
-        var valor = botao.textContent;
+        let valor = botao.textContent;
+        
 
         // Impede digitação enquanto o visor mostra um erro
         if (visor.textContent === 'Erro') {

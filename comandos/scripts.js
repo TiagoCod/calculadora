@@ -18,10 +18,33 @@ let operacao = '';
 let novoNumero = false;
 
 mais.addEventListener('click', function() {
+    if(operacao === ''){
+        primeiro = Number(visor.textContent);
+        operacao = '+';
+        visor.textContent = '0';
+    }else{
+        if(novoNumero != true){
+            segundo = Number(visor.textContent);
+            visor.textContent = primeiro + segundo;
+            novoNumero = true;
+            primeiro = Number(visor.textContent);
+            segundo = null;
+            console.log(primeiro, segundo)
+        }else{
+            console.log(primeiro, segundo);
+            visor.textContent = '0';
+            segundo = Number(visor.textContent);
+            novoNumero = false;
+        }
+        
+    }
+
+    /*
     primeiro = Number(visor.textContent);
     operacao = '+';
     visor.textContent = '0';
     novoNumero = true;
+    */
 });
 
 menos.addEventListener('click', function() {
@@ -122,7 +145,22 @@ botoes.forEach(function(botao) {
              if (visor.textContent === '0') {
                 visor.textContent = valor;
             } else {
-                visor.textContent += valor;
+                if(novoNumero === true){
+                    visor.textContent = '0';
+
+                    if(visor.textContent === '0'){
+                        visor.textContent = valor;
+                    }else{
+                        visor.textContent += valor;
+                    }
+                    
+                    
+                }else{
+                    visor.textContent += valor;
+                }
+                
+                
+                
             }
         }
     }

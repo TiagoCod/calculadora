@@ -29,7 +29,7 @@ mais.addEventListener('click', function() {
             novoNumero = true;
             primeiro = Number(visor.textContent);
             segundo = null;
-            console.log(primeiro, segundo)
+            console.log(primeiro, segundo);
         }else{
             console.log(primeiro, segundo);
             visor.textContent = '0';
@@ -39,33 +39,81 @@ mais.addEventListener('click', function() {
         
     }
 
-    /*
-    primeiro = Number(visor.textContent);
-    operacao = '+';
-    visor.textContent = '0';
-    novoNumero = true;
-    */
+    
 });
 
 menos.addEventListener('click', function() {
-    primeiro = Number(visor.textContent);
-    operacao = '-';
-    visor.textContent = '0';
-    novoNumero = true;
+
+    if(operacao === ''){
+        primeiro = Number(visor.textContent);
+        operacao = '-';
+        visor.textContent = '0';
+    }else{
+        if(novoNumero != true){
+            segundo = Number(visor.textContent);
+            visor.textContent = primeiro - segundo;
+            novoNumero = true;
+            primeiro = Number(visor.textContent);
+            segundo = null;
+            console.log(primeiro, segundo);
+        }else{
+            console.log(primeiro, segundo);
+            visor.textContent = '0';
+            segundo = Number(visor.textContent);
+            novoNumero = false;
+        }
+        
+
+    };
 });
 
 multi.addEventListener('click', function() {
-    primeiro = Number(visor.textContent);
-    operacao = '*';
-    visor.textContent = '0';
-    novoNumero = true;
+
+    if(operacao === ''){
+        primeiro = Number(visor.textContent);
+        operacao = '*';
+        visor.textContent = '0';
+    }else{
+        if(novoNumero != true){
+            segundo = Number(visor.textContent);
+            visor.textContent = primeiro * segundo;
+            novoNumero = true;
+            primeiro = Number(visor.textContent);
+            segundo = null;
+            console.log(primeiro, segundo);
+        }else{
+            console.log(primeiro, segundo);
+            visor.textContent = '0';
+            segundo = Number(visor.textContent);
+            novoNumero = false;
+        }
+
+};
+
 });
 
 divisao.addEventListener('click', function() {
-    primeiro = Number(visor.textContent);
-    operacao = '/';
-    visor.textContent = '0';
-    novoNumero = true;
+    if(operacao === ''){
+        primeiro = Number(visor.textContent);
+        operacao = '/';
+        visor.textContent = '0';
+    }else{
+        if(novoNumero != true){
+            segundo = Number(visor.textContent);
+            visor.textContent = primeiro / segundo;
+            novoNumero = true;
+            primeiro = Number(visor.textContent);
+            segundo = null;
+            console.log(primeiro, segundo);
+        }else{
+            console.log(primeiro, segundo);
+            visor.textContent = '0';
+            segundo = Number(visor.textContent);
+            novoNumero = false;
+        }
+
+};
+   
 });
 
 

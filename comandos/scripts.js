@@ -17,7 +17,21 @@ let segundo = null;
 let operacao = '';
 let novoNumero = false;
 
+function calcular() {
+    
+    if (operacao === '+') {
+        return primeiro + segundo;
+    } else if (operacao === '-') {
+        return primeiro - segundo;
+    } else if (operacao === '*') {
+        return primeiro * segundo;
+    } else if (operacao === '/') {
+        return primeiro / segundo;
+    }
+}
+
 mais.addEventListener('click', function() {
+
     if(operacao === ''){
         primeiro = Number(visor.textContent);
         operacao = '+';
@@ -25,15 +39,16 @@ mais.addEventListener('click', function() {
     }else{
         if(novoNumero != true){
             segundo = Number(visor.textContent);
-            visor.textContent = primeiro + segundo;
+            visor.textContent = calcular();
             novoNumero = true;
             primeiro = Number(visor.textContent);
             segundo = null;
             console.log(primeiro, segundo);
+            operacao = '+';
         }else{
             console.log(primeiro, segundo);
+            operacao = '+';
             visor.textContent = '0';
-            segundo = Number(visor.textContent);
             novoNumero = false;
         }
         
@@ -51,15 +66,16 @@ menos.addEventListener('click', function() {
     }else{
         if(novoNumero != true){
             segundo = Number(visor.textContent);
-            visor.textContent = primeiro - segundo;
+            visor.textContent = calcular();
             novoNumero = true;
             primeiro = Number(visor.textContent);
             segundo = null;
+            operacao = '-';
             console.log(primeiro, segundo);
         }else{
             console.log(primeiro, segundo);
+            operacao = '-';
             visor.textContent = '0';
-            segundo = Number(visor.textContent);
             novoNumero = false;
         }
         
@@ -76,15 +92,15 @@ multi.addEventListener('click', function() {
     }else{
         if(novoNumero != true){
             segundo = Number(visor.textContent);
-            visor.textContent = primeiro * segundo;
+            visor.textContent = calcular();
             novoNumero = true;
             primeiro = Number(visor.textContent);
             segundo = null;
+            operacao = '*';
             console.log(primeiro, segundo);
         }else{
-            console.log(primeiro, segundo);
+            operacao = '*';
             visor.textContent = '0';
-            segundo = Number(visor.textContent);
             novoNumero = false;
         }
 
@@ -93,28 +109,41 @@ multi.addEventListener('click', function() {
 });
 
 divisao.addEventListener('click', function() {
+    console.log('Botão de divisão clicado!');
+
+     console.log(
+            primeiro,
+            segundo,
+            operacao,
+            novoNumero, visor.textContent
+    );
+
     if(operacao === ''){
         primeiro = Number(visor.textContent);
         operacao = '/';
         visor.textContent = '0';
     }else{
         if(novoNumero != true){
+           
             segundo = Number(visor.textContent);
-            visor.textContent = primeiro / segundo;
+            visor.textContent = calcular();
             novoNumero = true;
             primeiro = Number(visor.textContent);
             segundo = null;
-            console.log(primeiro, segundo);
+            operacao = '/';
         }else{
-            console.log(primeiro, segundo);
+            operacao = '/';
             visor.textContent = '0';
-            segundo = Number(visor.textContent);
             novoNumero = false;
         }
 
-};
+    };
    
 });
+
+
+
+
 
 
 //-----------------------------------------------------------
@@ -122,34 +151,27 @@ divisao.addEventListener('click', function() {
 var resultadoExibido = false;
 
 igual.addEventListener('click', function() {
+    let jaCalculou = false;
     segundo = Number(visor.textContent);
+    if(jaCalculou === false){
 
-
-    if (operacao === '+') {
-        visor.textContent = primeiro + segundo;
-       
-    } else if (operacao === '-') {
-        visor.textContent = primeiro - segundo;
-        
-    } else if (operacao === '*') {
-        visor.textContent = primeiro * segundo;
-       
-    } else if (operacao === '/') {
+        if (operacao === '/' && segundo === 0) {
         if (segundo === 0) {
             visor.textContent = 'Erro';
             operacao = '';
             primeiro = null;
             return;
-        } else {
-            visor.textContent = primeiro / segundo;
-           
         }
 
     }
+    visor.textContent = calcular();
 
     primeiro = Number(visor.textContent);
     operacao = '';
-   resultadoExibido = true;
+    resultadoExibido = true;
+
+    }
+
 
 });
 
@@ -195,13 +217,13 @@ botoes.forEach(function(botao) {
             } else {
                 if(novoNumero === true){
                     visor.textContent = '0';
+                    novoNumero = false;
 
                     if(visor.textContent === '0'){
                         visor.textContent = valor;
                     }else{
                         visor.textContent += valor;
                     }
-                    
                     
                 }else{
                     visor.textContent += valor;
@@ -236,4 +258,5 @@ deletar.addEventListener('click', function() {
     segundo = null;
     operacao = '';
     resultadoExibido = false;
+    novoNumero = false;
 });

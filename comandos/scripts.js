@@ -97,8 +97,11 @@ limpar.addEventListener("click", limparTudo);
 
 limparTudo();
 
+// ---------------------------------------------------------
+
 document.addEventListener("keydown", function (event) {
-    console.log(event.key);
+
+//     eventos para teclas numéricas
 
   botoesNumericos.forEach(function (botao) {
 
@@ -108,11 +111,27 @@ document.addEventListener("keydown", function (event) {
 
   });
 
+//       eventos para operações
+
   botoesOperacao.forEach(function (op) {
 
     if(op.textContent === event.key){
         op.click();
     }
   })
-  
+
+  // eventos teclas especiais 
+
+  if(event.key === 'Enter'){
+    event.preventDefault();
+    igual.click();
+  }
+
+  if(event.key === 'Escape'){
+    limpar.click();
+  }
+  if(event.key === 'Backspace'){
+    apagar.click();
+  }
+
 });

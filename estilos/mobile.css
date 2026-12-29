@@ -1,7 +1,6 @@
 @charset "UTF-8";
 
-
-:root{
+:root {
     --fundo: #09090F;
     --calculadora: #181824;
     --visor: #101019;
@@ -11,221 +10,124 @@
     --texto: #F8FAFC;
 }
 
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-    padding: 20px;
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
     min-height: 100vh;
-    background: linear-gradient(
-    135deg,
-    #09090F,
-    #17152B,
-    #242044);
-
-
+    padding: 20px;
+    background: linear-gradient(135deg, var(--fundo), #17152B, #242044);
     display: flex;
-    flex-flow: row wrap;
     justify-content: center;
     align-items: center;
 }
-button{
-    font-weight: bold;
-}
-button:hover{
-    cursor: pointer;
-}
-section#calculadora{
-    background-color: var(--calculadora);
-    padding: 20px;
-    border-radius: 16px;
-    width: min(100%, 350px);
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5),
-            0 0 25px rgba(118, 87, 232, 0.12);
-    border: 1px solid rgba(255, 255, 255, 0.253);
-}
-section#calculadora div#visor{
-    background-color: var(--visor);
-    padding: 20px;
-    border-radius: 12px;
-    margin-bottom: 15px;
-    text-align: right;
-    font-size: 1.8em;
-    color: var(--texto);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
 
-    overflow: hidden;
+#calculadora {
+    width: min(100%, 350px);
+    padding: 20px;
+    background-color: var(--calculadora);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5),
+                0 0 25px rgba(118, 87, 232, 0.12);
+}
+
+#visor {
     display: flex;
     justify-content: flex-end;
     align-items: center;
+    min-height: 80px;
+    margin-bottom: 15px;
+    padding: 20px;
+    background-color: var(--visor);
+    color: var(--texto);
+    font-size: 1.8rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.4);
 }
-section#calculadora button{
-    padding: 25px;
-    border-radius: 8px;
-    margin: 5px;
-    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.452);
+
+#resultado {
+    min-width: 0;
+    overflow-wrap: anywhere; /* número longo quebra a linha */
 }
-div.outros span.icone button{
-    font-size: 2em;
-    font-weight: bold;
-}
-section#calculadora div#outros{
-    grid-area: 1 / 1 / 2 / -1;
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-}
-section#calculadora div#outros button{
-    background-color: gray;
-    font-size: 1em;
-    width: 100%;
-    margin: 0;
-    aspect-ratio: 1.2 / 1;
-    padding: 8px;
-}
-section#calculadora div#outros button:hover{
-    background-color: rgb(99, 96, 96);
-    transform: translateY(2%);
-}
-section#calculadora div.teclado{
+
+/* ---------- Grades ---------- */
+.teclado {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 8px;
 }
-section#calculadora div.numeros{
+
+#outros {
+    grid-column: 1 / -1;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+}
+
+.icone {
+    display: contents; /* alinha o apagar com os outros botões */
+}
+
+.numeros {
     grid-column: 1 / 4;
-    grid-row: 2;
-    gap: 7px;
-}
-section#calculadora div.numeros button{
-    font-size: 1.1em;
-    color: var(--texto);
-    background-color: var(--botoes-numericos);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    border-radius: 12px;
-    padding: 20px;
-    transition: 0.2s ease;
-}
-section#calculadora div.numeros button:hover{
-    background-color: #35354A;
-    transform: translateY(-2px);
-}
-section#calculadora div.numeros button:active{
-    transform: scale(0.95);
-}
-section#calculadora div#operacoes{
     display: grid;
-    grid-template-columns: 1fr;
-    grid-column: 4;
-    grid-row: 2;
-    gap: 7px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
 }
-section#calculadora div#operacoes button{
-    background-color: var(--operadores);
-    color: var(--texto);
-    font-size: 1.2em;
+
+#operacoes {
+    display: grid;
+    gap: 8px;
+}
+
+#zero {
+    grid-column: span 2;
+}
+
+/* ---------- Botões ---------- */
+#calculadora button {
+    min-height: 60px;
     border: none;
     border-radius: 12px;
-    transition: 0.2s ease;
-
-    margin: 0;
-    width: 100%;
-    padding: 20px 8px;
-}
-section#calculadora div#operacoes button:hover{
-    background-color: #8B72ED;
-    transform: translateY(-2px);
-}
-section#calculadora div#operacoes button:active{
-    transform: scale(0.95);
-}
-
-section#calculadora  div#outros button#igual{
-    background-color: var(--igualdade);
     color: var(--texto);
-    border: none;
-    border-radius: 12px;
-    transition: 0.2s ease;
+    font: bold 1.2rem system-ui, sans-serif;
+    box-shadow: 1px 1px 5px rgba(0, 0, 0, 0.45);
+    cursor: pointer;
+    transition: filter 0.2s, transform 0.2s;
 }
 
-section#calculadora div#outros button#igual:hover{
-    background-color: #A78BFA;
-    transform: translateY(-2px);
-}
+#calculadora .numeros button { background-color: var(--botoes-numericos); }
+#calculadora #operacoes button { background-color: var(--operadores); }
+#calculadora #igual { background-color: var(--igualdade); }
+#calculadora #apagar { background-color: #343444; }
+#calculadora #deletar,
+#calculadora #limpar { background-color: #7F1D35; }
 
-section#calculadora div#outros button#igual:active{
-    transform: scale(0.95);
-}
-section#calculadora div#outros button#deletar{
-    background-color: #7F1D35;
-    color: var(--texto);
-    border: none;
-    border-radius: 12px;
-    transition: 0.2s ease;
-}
-
-section#calculadora div#outros button#deletar:hover{
-    background-color: #A52A48;
-    transform: translateY(-2px);
-}
-
-section#calculadora div#outros button#deletar:active{
-    transform: scale(0.95);
-}
-section#calculadora div#outros button#apagar{
-    background-color: #343444;
-    color: var(--texto);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    transition: 0.2s ease;
-}
-
-section#calculadora div#outros button#apagar:hover{
-    background-color: #49495C;
-    transform: translateY(-2px);
-}
-
-section#calculadora div#outros button#apagar:active{
-    transform: scale(0.95);
-}
-section#calculadora div.teclado button#zero{
-    grid-column: 1 / 3;
-    width: 100%;
-}
-
-/*                     Media Queries                         */
-
-
-@media screen and (max-width: 400px) {
-    section#calculadora {
-         padding: 12px;
+@media (hover: hover) {
+    #calculadora button:hover {
+        filter: brightness(1.25);
+        transform: translateY(-2px);
     }
-    section#calculadora button{
-        padding: 18px;
-        margin: 4px;
+}
+
+#calculadora button:active {
+    transform: scale(0.95);
+}
+
+#calculadora button:focus-visible {
+    outline: 2px solid var(--texto);
+    outline-offset: 2px;
+}
+
+/* ---------- Telas pequenas ---------- */
+@media (max-width: 400px) {
+    #calculadora {
+        padding: 12px;
     }
-
-    section#calculadora div.numeros{
-        gap: 6px;
-}
-
-    section#calculadora div.numeros button{
-        margin: 0;
-        padding: 20px 16px;
-}
-    section#calculadora div#operacoes{
-        grid-template-columns: 1fr;
-        gap: 6px;
-}
-
-    section#calculadora div#operacoes button{
-        margin: 0;
-        padding: 16px 8px;
-}
 }

@@ -1,262 +1,96 @@
-
 const visor = document.querySelector('#resultado');
-const botoesNumericos = document.querySelector('.numeros');
-const botoes = document.querySelectorAll('.numeros button');
-const apagar = document.querySelector('#apagar');
-const mais = document.querySelector('#mais');
-const menos = document.querySelector('#menos');
-const multi = document.querySelector('#multi');
-const divisao = document.querySelector('#divisao');
+const botoesNumericos = document.querySelectorAll('.numeros button');
+const botoesOperacao = document.querySelectorAll('#operacoes button');
 const igual = document.querySelector('#igual');
-const deletar = document.querySelector('#deletar');
-
-//-----------------------------------------------------------
+const apagar = document.querySelector('#apagar');
+const limpar = document.querySelector('#limpar, #deletar'); // aceita os dois ids
 
 let primeiro = null;
-let segundo = null;
 let operacao = '';
-let novoNumero = false;
+let novoNumero = true; // true = o próximo dígito começa um número novo
 
-function calcular() {
-    
-    if (operacao === '+') {
-        return primeiro + segundo;
-    } else if (operacao === '-') {
-        return primeiro - segundo;
-    } else if (operacao === '*') {
-        return primeiro * segundo;
-    } else if (operacao === '/') {
-        return primeiro / segundo;
-    }
+function calcular(a, b, op) {
+    if (op === '+') return a + b;
+    if (op === '-') return a - b;
+    if (op === '*') return a * b;
+    if (op === '/') return a / b;
 }
 
-mais.addEventListener('click', function() {
-
-    if(operacao === ''){
-        primeiro = Number(visor.textContent);
-        operacao = '+';
-        visor.textContent = '0';
-    }else{
-        if(novoNumero != true){
-            segundo = Number(visor.textContent);
-            visor.textContent = calcular();
-            novoNumero = true;
-            primeiro = Number(visor.textContent);
-            segundo = null;
-            console.log(primeiro, segundo);
-            operacao = '+';
-        }else{
-            console.log(primeiro, segundo);
-            operacao = '+';
-            visor.textContent = '0';
-            novoNumero = false;
-        }
-        
-    }
-
-    
-});
-
-menos.addEventListener('click', function() {
-
-    if(operacao === ''){
-        primeiro = Number(visor.textContent);
-        operacao = '-';
-        visor.textContent = '0';
-    }else{
-        if(novoNumero != true){
-            segundo = Number(visor.textContent);
-            visor.textContent = calcular();
-            novoNumero = true;
-            primeiro = Number(visor.textContent);
-            segundo = null;
-            operacao = '-';
-            console.log(primeiro, segundo);
-        }else{
-            console.log(primeiro, segundo);
-            operacao = '-';
-            visor.textContent = '0';
-            novoNumero = false;
-        }
-        
-
-    };
-});
-
-multi.addEventListener('click', function() {
-
-    if(operacao === ''){
-        primeiro = Number(visor.textContent);
-        operacao = '*';
-        visor.textContent = '0';
-    }else{
-        if(novoNumero != true){
-            segundo = Number(visor.textContent);
-            visor.textContent = calcular();
-            novoNumero = true;
-            primeiro = Number(visor.textContent);
-            segundo = null;
-            operacao = '*';
-            console.log(primeiro, segundo);
-        }else{
-            operacao = '*';
-            visor.textContent = '0';
-            novoNumero = false;
-        }
-
-};
-
-});
-
-divisao.addEventListener('click', function() {
-    console.log('Botão de divisão clicado!');
-
-     console.log(
-            primeiro,
-            segundo,
-            operacao,
-            novoNumero, visor.textContent
-    );
-
-    if(operacao === ''){
-        primeiro = Number(visor.textContent);
-        operacao = '/';
-        visor.textContent = '0';
-    }else{
-        if(novoNumero != true){
-           
-            segundo = Number(visor.textContent);
-            visor.textContent = calcular();
-            novoNumero = true;
-            primeiro = Number(visor.textContent);
-            segundo = null;
-            operacao = '/';
-        }else{
-            operacao = '/';
-            visor.textContent = '0';
-            novoNumero = false;
-        }
-
-    };
-   
-});
-
-
-
-
-
-
-//-----------------------------------------------------------
-
-var resultadoExibido = false;
-
-igual.addEventListener('click', function() {
-    let jaCalculou = false;
-    segundo = Number(visor.textContent);
-    if(jaCalculou === false){
-
-        if (operacao === '/' && segundo === 0) {
-        if (segundo === 0) {
-            visor.textContent = 'Erro';
-            operacao = '';
-            primeiro = null;
-            return;
-        }
-
-    }
-    visor.textContent = calcular();
-
-    primeiro = Number(visor.textContent);
+function limparTudo() {
+    visor.textContent = '0';
+    primeiro = null;
     operacao = '';
-    resultadoExibido = true;
+    novoNumero = true;
+}
 
+// Faz a conta pendente. Retorna false se der erro.
+function resolver() {
+    const resultado = calcular(primeiro, Number(visor.textContent), operacao);
+
+    if (!Number.isFinite(resultado)) { // divisão por zero
+        limparTudo();
+        visor.textContent = 'Erro';
+        return false;
     }
 
+    primeiro = Number(resultado.toPrecision(12)); // corrige o 0.30000000000000004
+    visor.textContent = primeiro;
+    return true;
+}
 
-});
+botoesNumericos.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+        const valor = botao.textContent.trim();
 
- 
-
-
-//-----------------------------------------------------------
-
-visor.textContent = '0';
-
-
-botoes.forEach(function(botao) {
-    botao.addEventListener('click', function() {
-        let valor = botao.textContent;
-        
-
-        // Impede digitação enquanto o visor mostra um erro
-        if (visor.textContent === 'Erro') {
-            visor.textContent = '0';
-        }
-
-        // Trata o ponto decimal
-
-        if (resultadoExibido === true) {
-                visor.textContent = 0;
-                resultadoExibido = false;
-                if(valor === '.'){
-                    visor.textContent += valor;
-                }else{
-                    visor.textContent = valor;
-                }
-            }else{
-
-                if (valor === '.') {
-            if (!visor.textContent.includes('.')) {
-                visor.textContent += '.';
-            }
-            
+        if (novoNumero) {
+            visor.textContent = valor === '.' ? '0.' : valor;
+            novoNumero = false;
+        } else if (valor === '.') {
+            if (!visor.textContent.includes('.')) visor.textContent += '.';
+        } else if (visor.textContent === '0') {
+            visor.textContent = valor;
         } else {
-            // Trata os números
-             if (visor.textContent === '0') {
-                visor.textContent = valor;
-            } else {
-                if(novoNumero === true){
-                    visor.textContent = '0';
-                    novoNumero = false;
-
-                    if(visor.textContent === '0'){
-                        visor.textContent = valor;
-                    }else{
-                        visor.textContent += valor;
-                    }
-                    
-                }else{
-                    visor.textContent += valor;
-                }
-                
-                
-                
-            }
+            visor.textContent += valor;
         }
-    }
-
     });
 });
 
-//-----------------------------------------------------------
+botoesOperacao.forEach(function (botao) {
+    botao.addEventListener('click', function () {
+        if (visor.textContent === 'Erro') return;
 
-apagar.addEventListener('click', function() {
-    if (visor.textContent === 'Erro') {
-        visor.textContent = '0';
-    } else if (visor.textContent.trim().length > 1) {
-        visor.textContent = visor.textContent.slice(0, -1);
-    } else {
-        visor.textContent = '0';
+        if (operacao !== '' && !novoNumero) {
+            if (!resolver()) return; // conta em sequência: 2 + 3 + ...
+        } else {
+            primeiro = Number(visor.textContent);
+        }
+
+        operacao = botao.textContent.trim();
+        novoNumero = true;
+    });
+});
+
+igual.addEventListener('click', function () {
+    if (operacao === '' || novoNumero) return; // nada para calcular
+
+    if (resolver()) {
+        operacao = '';
+        novoNumero = true;
     }
 });
 
-//-----------------------------------------------------------
+apagar.addEventListener('click', function () {
+    if (visor.textContent === 'Erro') {
+        limparTudo();
+        return;
+    }
+    if (operacao !== '' && novoNumero) return; // ainda não digitou o 2º número
 
-deletar.addEventListener('click', function() {
-    visor.textContent = 0;
-    primeiro = null;
-    segundo = null;
-    operacao = '';
-    resultadoExibido = false;
+    visor.textContent = visor.textContent.slice(0, -1);
+    if (visor.textContent === '' || visor.textContent === '-') visor.textContent = '0';
     novoNumero = false;
 });
+
+limpar.addEventListener('click', limparTudo);
+
+limparTudo();

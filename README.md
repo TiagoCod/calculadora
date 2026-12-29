@@ -2,7 +2,7 @@
 
 Calculadora web feita com HTML, CSS e JavaScript puro, com tema escuro, layout responsivo e suporte ao teclado.
 
-🔗 **[Acesse o projeto](tiagocod.github.io/calculadora/)**
+🔗 **[Acesse o projeto](https://tiagocod.github.io/calculadora/)**
 
 ## Funcionalidades
 
